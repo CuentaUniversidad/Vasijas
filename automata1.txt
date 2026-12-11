@@ -1,10 +1,10 @@
 digraph automata1{
-  rankdir=LR;   // Para que se dibuje de izq. a dcha.
+  rankdir=LR;          // Para que se dibuje de izq. a dcha.
   node [shape=circle]; // Los estados son círculos
   "0,4" [shape=doublecircle]; // Estado (0,4) final
   "3,4" [shape=doublecircle]; // Estado (3,4) final
   inicio [shape=point]; 
-  inicio -> "0,0"; // Para marcar la flecha que demarca el estado inicial
+  inicio -> "0,0";     // Para marcar la flecha que demarca el estado inicial
   
   // Partimos del estado inicial (0,0)
   // Sólo son válidas las operaciones 
