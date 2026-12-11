@@ -1,0 +1,127 @@
+digraph automata1{
+  rankdir=LR;   // Para que se dibuje de izq. a dcha.
+  node [shape=circle]; // Los estados son círculos
+  "0,4" [shape=doublecircle]; // Estado (0,4) final
+  "3,4" [shape=doublecircle]; // Estado (3,4) final
+  inicio [shape=point]; 
+  inicio -> "0,0"; // Para marcar la flecha que demarca el estado inicial
+  
+  // Partimos del estado inicial (0,0)
+  // Sólo son válidas las operaciones 
+  // que usan el grifo
+  "0,0" -> "3,0" [label="G"];
+  "0,0" -> "0,7" [label="H"];
+  
+  // Desde el estado (3,0)...
+  "3,0" -> "3,7" [label="H"]; // Puedo llenar T con el grifo
+  "3,0" -> "0,3" [label="s"]; // Puedo vaciar S en T
+  "3,0" -> "0,0" [label="g"]; // Puedo vaciar S usando el desagüe
+  
+  // Desde el estado (3,7) ¡SOLO SE PODRÁ VACIAR!
+  "3,7" -> "0,7" [label="g"]; // Puedo vaciar S usando el desagüe
+  "3,7" -> "3,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (0,7)...
+  "0,7" -> "3,7" [label="G"]; // Puedo llenar S con el grifo
+  "0,7" -> "3,4" [label="S"]; // Puedo llenar S desde T
+  "0,7" -> "0,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (3,4)...
+  "3,4" -> "3,7" [label="H"]; // Puedo llenar T con el grifo
+  "3,4" -> "0,7" [label="T"]; // Puedo llenar T desde S 
+  "3,4" -> "0,7" [label="s"]; // Puedo vaciar S en T
+  "3,4" -> "0,4" [label="g"]; // Puedo vaciar S usando el desagüe  
+  "3,4" -> "3,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (0,4)...
+  "0,4" -> "3,4" [label="G"]; // Puedo llenar S con el grifo
+  "0,4" -> "0,7" [label="H"]; // Puedo llenar T con el grifo
+  "0,4" -> "3,1" [label="S"]; // Puedo llenar S desde T
+  "0,4" -> "0,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (3,1)...
+  "3,1" -> "3,7" [label="H"]; // Puedo llenar T con el grifo
+  "3,1" -> "0,4" [label="s"]; // Puedo vaciar S en T 
+  "3,1" -> "0,1" [label="g"]; // Puedo vaciar S usando el desagüe
+  "3,1" -> "3,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (0,1)...
+  "0,1" -> "3,1" [label="G"]; // Puedo llenar S con el grifo
+  "0,1" -> "0,7" [label="H"]; // Puedo llenar T con el grifo
+  "0,1" -> "1,0" [label="t"]; // Puedo vaciar T en S
+  "0,1" -> "0,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (1,0)...
+  "1,0" -> "3,0" [label="G"]; // Puedo llenar S con el grifo
+  "1,0" -> "1,7" [label="H"]; // Puedo llenar T con el grifo
+  "1,0" -> "0,1" [label="s"]; // Puedo vaciar S en T
+  "1,0" -> "0,0" [label="g"]; // Puedo vaciar S usando el desagüe 
+  
+  // Desde el estado (1,7)...
+  "1,7" -> "3,7" [label="G"]; // Puedo llenar S con el grifo
+  "1,7" -> "3,5" [label="S"]; // Puedo llenar S desde T
+  "1,7" -> "0,7" [label="g"]; // Puedo vaciar S usando el desagüe
+  "1,7" -> "1,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (3,5)...
+  "3,5" -> "3,7" [label="H"]; // Puedo llenar T con el grifo
+  "3,5" -> "1,7" [label="T"]; // Puedo llenar T desde S
+  "3,5" -> "0,5" [label="g"]; // Puedo vaciar S usando el desagüe
+  "3,5" -> "3,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (0,5)...
+  "0,5" -> "3,5" [label="G"]; // Puedo llenar S con el grifo
+  "0,5" -> "0,7" [label="H"]; // Puedo llenar T con el grifo
+  "0,5" -> "3,2" [label="S"]; // Puedo llenar S desde T
+  "0,5" -> "0,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (3,2)...
+  "3,2" -> "3,7" [label="H"]; // Puedo llenar T con el grifo
+  "3,2" -> "0,5" [label="s"]; // Puedo vaciar S en T
+  "3,2" -> "0,2" [label="g"]; // Puedo vaciar S usando el desagüe
+  "3,2" -> "3,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (0,2)...
+  "0,2" -> "3,2" [label="G"]; // Puedo llenar S con el grifo
+  "0,2" -> "0,7" [label="H"]; // Puedo llenar T con el grifo
+  "0,2" -> "2,0" [label="t"]; // Puedo vaciar T en S
+  "0,2" -> "0,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (2,0)...
+  "2,0" -> "3,0" [label="G"]; // Puedo llenar S con el grifo
+  "2,0" -> "2,7" [label="H"]; // Puedo llenar T con el grifo
+  "2,0" -> "0,2" [label="s"]; // Puedo vaciar S en T
+  "2,0" -> "0,0" [label="g"]; // Puedo vaciar S usando el desagüe
+  
+  // Desde el estado (2,7)...
+  "2,7" -> "3,7" [label="G"]; // Puedo llenar S con el grifo
+  "2,7" -> "3,6" [label="S"]; // Puedo llenar S desde T
+  "2,7" -> "0,7" [label="g"]; // Puedo vaciar S usando el desagüe
+  "2,7" -> "2,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (3,6)...
+  "3,6" -> "3,7" [label="H"]; // Puedo llenar T con el grifo
+  "3,6" -> "2,7" [label="T"]; // Puedo llenar T desde S
+  "3,6" -> "0,6" [label="g"]; // Puedo vaciar S usando el desagüe
+  "3,6" -> "3,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (0,6)...
+  "0,6" -> "3,6" [label="G"]; // Puedo llenar S con el grifo
+  "0,6" -> "0,7" [label="H"]; // Puedo llenar T con el grifo
+  "0,6" -> "3,3" [label="S"]; // Puedo llenar S desde T
+  "0,6" -> "0,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (3,3)...
+  "3,3" -> "3,7" [label="H"]; // Puedo llenar T con el grifo
+  "3,3" -> "0,6" [label="s"]; // Puedo vaciar S en T
+  "3,3" -> "0,3" [label="g"]; // Puedo vaciar S usando el desagüe
+  "3,3" -> "3,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+  // Desde el estado (0,3)...
+  "0,3" -> "3,3" [label="G"]; // Puedo llenar S con el grifo
+  "0,3" -> "0,7" [label="H"]; // Puedo llenar T con el grifo
+  "0,3" -> "3,0" [label="S"]; // Puedo llenar S desde T
+  "0,3" -> "3,0" [label="t"]; // Puedo vaciar T en S 
+  "0,3" -> "0,0" [label="h"]; // Puedo vaciar T usando el desagüe
+  
+}
